@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<title>#{empty pageTitle ? 'Please Sign In' : pageTitle}</title>
+	<link rel="icon" href="#{resource['favicon.ico']}" />
+	<h:outputStylesheet name="bootstrap.css" />
+	<h:outputStylesheet name="forge-style.css" />
+</h:head>
+
+<h:body>
+	<div class="navbar navbar-fixed-top">
+		<div class="navbar-inner">
+			<div class="container">
+				<h:link id="brandLink" outcome="index.xhtml" styleClass="brand">Job Application</h:link>
+			</div>
+		</div>
+	</div>
+	<div class="container forgecontainer">
+		<div id="navigation">
+			<h:link id="homeLink" outcome="/index.xhtml">
+				<img src="#{resource['binaris-logo.jpg']}" alt="HR Job Application" border="0" />
+			</h:link>
+			<ul>
+				<li>
+					<h:link outcome="/contact/view1?id=1" value="Contact"/>
+				</li>
+				<li>
+					<h:link outcome="/customer/signon" value="Login"/>
+				</li>
+				<br/>
+			</ul>
+		</div>
+		<div id="content">
+			<h1>
+				<ui:insert name="header" />
+			</h1>
+			<h2>
+				<ui:insert name="subheader" />
+			</h2>
+			<ui:insert name="main" />
+		</div>
+	</div>
+	<footer>
+		<div id="footer-wrapper">
+	    	<p>Powered on JBoss WildFly</p>
+	    </div>
+	</footer>
+</h:body>
+</html>

@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:p="http://primefaces.org/ui" 
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:forgeview="http://jboss.org/forge/view"	
+	template="/resources/scaffold/pageTemplate3.xhtml">
+
+	<script>
+		function disableCoverLetterSelectButton() {
+			PF('uploadcover').disableButton(PF('uploadcover').chooseButton);
+			PF('uploadcover').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadCoverLetterStopButton = $('#coverLetterUpload\\:cancelCoverLetter');
+			uploadCoverLetterStopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadCoverLetterStopButton);
+		}
+		function handleCoverLetterUploadFinished() {
+			$('#coverLetterUpload').submit();
+			if (!PF('uploadcover').files.length) {
+				PF('uploadcover').enableButton(PF('uploadcover').chooseButton);
+				PF('uploadcover').enableButton(PF('uploadcover').uploadButton);
+				PF('uploadcover').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelCoverLetter() {
+			$('#coverLetterUpload').submit();
+		}
+		function disableCVSelectButton() {
+			PF('uploadcv').disableButton(PF('uploadcv').chooseButton);
+			PF('uploadcv').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadCVStopButton = $('#cvUpload\\:cancelCV');
+			uploadCVStopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadCVStopButton);
+		}
+		function handleCVUploadFinished() {
+			$('#cvUpload').submit();
+			if (!PF('uploadcv').files.length) {
+				PF('uploadcv').enableButton(PF('uploadcv').chooseButton);
+				PF('uploadcv').enableButton(PF('uploadcv').uploadButton);
+				PF('uploadcv').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelCV() {
+			$('#cvUpload').submit();
+		}
+		function disableTestimonial1SelectButton() {
+			PF('uploadtestimonial1').disableButton(PF('uploadtestimonial1').chooseButton);
+			PF('uploadtestimonial1').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadTestimonial1StopButton = $('#testimonial1Upload\\:cancelTestimonial1');
+			uploadTestimonial1StopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadTestimonial1StopButton);
+		}
+		function handleTestimonial1UploadFinished() {
+			$('#testimonial1Upload').submit();
+			if (!PF('uploadtestimonial1').files.length) {
+				PF('uploadtestimonial1').enableButton(PF('uploadtestimonial1').chooseButton);
+				PF('uploadtestimonial1').enableButton(PF('uploadtestimonial1').uploadButton);
+				PF('uploadtestimonial1').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelTestimonial1() {
+			$('#testimonial1Upload').submit();
+		}
+		function disableTestimonial2SelectButton() {
+			PF('uploadtestimonial2').disableButton(PF('uploadtestimonial2').chooseButton);
+			PF('uploadtestimonial2').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadTestimonial2StopButton = $('#testimonial2Upload\\:cancelTestimonial2');
+			uploadTestimonial2StopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadTestimonial2StopButton);
+		}
+		function handleTestimonial2UploadFinished() {
+			$('#testimonial2Upload').submit();
+			if (!PF('uploadtestimonial2').files.length) {
+				PF('uploadtestimonial2').enableButton(PF('uploadtestimonial2').chooseButton);
+				PF('uploadtestimonial2').enableButton(PF('uploadtestimonial2').uploadButton);
+				PF('uploadtestimonial2').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelTestimonial2() {
+			$('#testimonial2Upload').submit();
+		}
+		function disableTestimonial3SelectButton() {
+			PF('uploadtestimonial3').disableButton(PF('uploadtestimonial3').chooseButton);
+			PF('uploadtestimonial3').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadTestimonial3StopButton = $('#testimonial3Upload\\:cancelTestimonial3');
+			uploadTestimonial3StopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadTestimonial3StopButton);
+		}
+		function handleTestimonial3UploadFinished() {
+			$('#testimonial3Upload').submit();
+			if (!PF('uploadtestimonial3').files.length) {
+				PF('uploadtestimonial3').enableButton(PF('uploadtestimonial3').chooseButton);
+				PF('uploadtestimonial3').enableButton(PF('uploadtestimonial3').uploadButton);
+				PF('uploadtestimonial3').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelTestimonial3() {
+			$('#testimonial3Upload').submit();
+		}
+		function disableTestimonial4SelectButton() {
+			PF('uploadtestimonial4').disableButton(PF('uploadtestimonial4').chooseButton);
+			PF('uploadtestimonial4').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadTestimonial4StopButton = $('#testimonial4Upload\\:cancelTestimonial4');
+			uploadTestimonial4StopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadTestimonial4StopButton);
+		}
+		function handleTestimonial4UploadFinished() {
+			$('#testimonial4Upload').submit();
+			if (!PF('uploadtestimonial4').files.length) {
+				PF('uploadtestimonial4').enableButton(PF('uploadtestimonial4').chooseButton);
+				PF('uploadtestimonial4').enableButton(PF('uploadtestimonial4').uploadButton);
+				PF('uploadtestimonial4').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelTestimonial4() {
+			$('#testimonial4Upload').submit();
+		}
+		function disableTestimonial5SelectButton() {
+			PF('uploadtestimonial5').disableButton(PF('uploadtestimonial5').chooseButton);
+			PF('uploadtestimonial5').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadTestimonial5StopButton = $('#testimonial5Upload\\:cancelTestimonial5');
+			uploadTestimonial5StopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadTestimonial5StopButton);
+		}
+		function handleTestimonial5UploadFinished() {
+			$('#testimonial5Upload').submit();
+			if (!PF('uploadtestimonial5').files.length) {
+				PF('uploadtestimonial5').enableButton(PF('uploadtestimonial5').chooseButton);
+				PF('uploadtestimonial5').enableButton(PF('uploadtestimonial5').uploadButton);
+				PF('uploadtestimonial5').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelTestimonial5() {
+			$('#testimonial5Upload').submit();
+		}
+		function disableProfilePicSelectButton() {
+			PF('uploadprofilepic').disableButton(PF('uploadprofilepic').chooseButton);
+			PF('uploadprofilepic').chooseButton.find('input[type="file"]'.attr('disabled','disabled');
+			var uploadProfilePicStopButton = $('#profilePicUpload\\:cancelProfilePic');
+			uploadProfilePicStopButton.css("display","inline");
+			$('.ui-fileupload-choose').after(uploadProfilePicStopButton);
+		}
+		function handleProfilePicUploadFinished() {
+			$('#profilePicUpload').submit();
+			if (!PF('uploadprofilepic').files.length) {
+				PF('uploadprofilepic').enableButton(PF('uploadprofilepic').chooseButton);
+				PF('uploadprofilepic').enableButton(PF('uploadprofilepic').uploadButton);
+				PF('uploadprofilepic').chooseButton.addfind('input[type="file"]'.removeAttr('disabled');
+			}
+		}
+		function cancelProfilePic() {
+			$('#profilePicUpload').submit();
+		}
+	</script>
+	<style>
+		.ui-fileupload-cancel {
+			display: none;
+		}
+		.ui-growl {
+			left:20px;
+		}
+	</style>
+	
+	<f:metadata>
+		<f:viewParam name="id" value="#{fileUploadBean.id}"/>
+		<f:viewParam id="customerId" name="customerId" valueChangeListener="#{fileUploadBean.setCustomerValue}" value="#{fileUploadBean.customerId}">
+		    <f:valueChangeListener type="de.binaris.jobapplication.view.FileUploadBean" />
+		</f:viewParam>
+		<f:event type="preRenderView" listener="#{fileUploadBean.retrieve}"/>
+	</f:metadata>
+
+	<ui:param name="pageTitle" value="Create File Upload"/>
+
+	<ui:define name="header">
+		File Upload
+	</ui:define>
+
+	<ui:define name="main">
+		<c:choose>
+			<c:when test="#{!empty fileUploadBean.id}">
+				<c:set var="headerTxt" value="Change File Uploads"/>
+			</c:when>
+			<c:otherwise>
+				<c:set var="headerTxt" value="Add File Uploads"/>
+			</c:otherwise>
+		</c:choose>
+		<p:panel header="#{headerTxt}">
+			<p:outputPanel id="fileUploadCreateOrEditOutputPanel">
+				<h:form id="coverLetterUpload" enctype="multipart/form-data">
+					<p:commandButton id="cancelCoverLetter" value="Cancel Cover Letter Upload" actionListener="#{fileUploadBean.cancelCoverLetterUpload()}" onclick="cancelCoverLetter()" style="display:none"/>
+					<p:fileUpload id="fileUploadCover" label="Upload Cover Letter PDF *" fileUploadListener="#{fileUploadBean.handleCoverLetterUpload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:coverLetterUpload:fileUploadBeanFileUploadCoverLetterPath,:coverLetterUpload:msgUploadCover" dragDropSupport="false" onstart="" oncomplete="coverLetterUploadFinished(); handleCoverLetterUploadFinished()" onerror="handleCoverLetterUploadFinished()" widgetVar="uploadcover">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.coverLetterPath,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadCover" for="uploadCoverFinished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="coverLetterUploadFinished" action="#{fileUploadBean.coverLetterUploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadCoverLetterPath" rendered="#{not empty fileUploadBean.fileUpload.coverLetterPath}">
+					    <img src="../resources/book_open.png"/>&nbsp;Cover Letter uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="cvUpload" enctype="multipart/form-data">
+					<p:commandButton id="cancelCV" value="Cancel CV Upload" actionListener="#{fileUploadBean.cancelCVUpload()}" onclick="cancelCV()" style="display:none"/>
+					<p:fileUpload id="fileUploadCV" label="Upload CV PDF *" fileUploadListener="#{fileUploadBean.handleCVUpload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:cvUpload:fileUploadBeanFileUploadCvPath,:cvUpload:msgUploadCV" dragDropSupport="false" onstart="" oncomplete="cvUploadFinished(); handleCVUploadFinished()" onerror="handleCVUploadFinished()" widgetVar="uploadcv">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.cvPath,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadCV" for="uploadCVFinished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="cvUploadFinished" action="#{fileUploadBean.cvUploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadCvPath" rendered="#{not empty fileUploadBean.fileUpload.cvPath}">
+					    <img src="../resources/book_open.png"/>&nbsp;CV uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="profilePicUpload" enctype="multipart/form-data">
+					<p:commandButton id="cancelProfilePic" value="Cancel Profile Picture Upload" actionListener="#{fileUploadBean.cancelProfilePicUpload()}" onclick="cancelProfilePic()" style="display:none"/>
+					<p:fileUpload id="fileUploadProfilePic" label="Upload Profile Picture (img,jpg,png) *" fileUploadListener="#{fileUploadBean.handleProfilePicUpload}" allowTypes="/(img|jpe?g|png)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:profilePicUpload:fileUploadBeanFileUploadProfilePicPath,:profilePicUpload:msgUploadProfilePic" dragDropSupport="false" onstart="" oncomplete="profilePicUploadFinished(); handleProfilePicUploadFinished()" onerror="handleProfilePicUploadFinished()" widgetVar="uploadprofilepic">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.profilePicPath,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadProfilePic" for="uploadProfilePicFinished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="profilePicUploadFinished" action="#{fileUploadBean.profilePicUploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadProfilePicPath" rendered="#{not empty fileUploadBean.fileUpload.profilePicPath}">
+					    <img src="../resources/search.png"/>&nbsp;Profile Picture uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="testimonial1Upload" enctype="multipart/form-data">
+					<p:commandButton id="cancelTestimonial1" value="Cancel Testimonial 1 Upload" actionListener="#{fileUploadBean.cancelTestimonial1Upload()}" onclick="cancelTestimonial1()" style="display:none"/>
+					<p:fileUpload id="fileUploadTestimonial1" label="Upload Testimonial 1 PDF" fileUploadListener="#{fileUploadBean.handleTestimonial1Upload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:testimonial1Upload:fileUploadBeanFileUploadTestimonial1Path,:testimonial2Upload:fileUploadTestimonial2,:testimonial1Upload:msgUploadTestimonial1" dragDropSupport="false" onstart="" oncomplete="testimonial1UploadFinished(); handleTestimonial1UploadFinished()" onerror="handleTestimonial1UploadFinished()" widgetVar="uploadtestimonial1">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.testimonial1Path,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadTestimonial1" for="uploadTestimonial1Finished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="testimonial1UploadFinished" action="#{fileUploadBean.testimonial1UploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadTestimonial1Path" rendered="#{not empty fileUploadBean.fileUpload.testimonial1Path}">
+					    <img src="../resources/book_open.png"/>&nbsp;Testimonial 1 uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="testimonial2Upload" enctype="multipart/form-data" rendered="#{not empty fileUploadBean.fileUpload.testimonial1Path}">
+					<p:commandButton id="cancelTestimonial2" value="Cancel Testimonial 2 Upload" actionListener="#{fileUploadBean.cancelTestimonial2Upload()}" onclick="cancelTestimonial2()" style="display:none"/>
+					<p:fileUpload id="fileUploadTestimonial2" label="Upload Testimonial 2 PDF" fileUploadListener="#{fileUploadBean.handleTestimonial2Upload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:testimonial2Upload:fileUploadBeanFileUploadTestimonial2Path,:testimonial3Upload:fileUploadTestimonial3,:testimonial2Upload:msgUploadTestimonial2" dragDropSupport="false" onstart="" oncomplete="testimonial2UploadFinished(); handleTestimonial2UploadFinished()" onerror="handleTestimonial2UploadFinished()" widgetVar="uploadtestimonial2">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.testimonial2Path,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadTestimonial2" for="uploadTestimonial2Finished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="testimonial2UploadFinished" action="#{fileUploadBean.testimonial2UploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadTestimonial2Path" rendered="#{not empty fileUploadBean.fileUpload.testimonial2Path}">
+					    <img src="../resources/book_open.png"/>&nbsp;Testimonial 2 uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="testimonial3Upload" enctype="multipart/form-data" rendered="#{not empty fileUploadBean.fileUpload.testimonial1Path}">
+					<p:commandButton id="cancelTestimonial3" value="Cancel Testimonial 3 Upload" actionListener="#{fileUploadBean.cancelTestimonial3Upload()}" onclick="cancelTestimonial3()" style="display:none"/>
+					<p:fileUpload id="fileUploadTestimonial3" label="Upload Testimonial 3 PDF" fileUploadListener="#{fileUploadBean.handleTestimonial3Upload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:testimonial3Upload:fileUploadBeanFileUploadTestimonial3Path,:testimonial4Upload:fileUploadTestimonial4,:testimonial3Upload:msgUploadTestimonial3" dragDropSupport="false" onstart="" oncomplete="testimonial3UploadFinished(); handleTestimonial3UploadFinished()" onerror="handleTestimonial3UploadFinished()" widgetVar="uploadtestimonial3">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.testimonial3Path,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadTestimonial3" for="uploadTestimonial3Finished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="testimonial3UploadFinished" action="#{fileUploadBean.testimonial3UploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadTestimonial3Path" rendered="#{not empty fileUploadBean.fileUpload.testimonial3Path}">
+					    <img src="../resources/book_open.png"/>&nbsp;Testimonial 3 uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="testimonial4Upload" enctype="multipart/form-data" rendered="#{not empty fileUploadBean.fileUpload.testimonial1Path}">
+					<p:commandButton id="cancelTestimonial4" value="Cancel Testimonial 4 Upload" actionListener="#{fileUploadBean.cancelTestimonial4Upload()}" onclick="cancelTestimonial4()" style="display:none"/>
+					<p:fileUpload id="fileUploadTestimonial4" label="Upload Testimonial 4 PDF" fileUploadListener="#{fileUploadBean.handleTestimonial4Upload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:testimonial4Upload:fileUploadBeanFileUploadTestimonial4Path,:testimonial5Upload:fileUploadTestimonial5,:testimonial4Upload:msgUploadTestimonial4" dragDropSupport="false" onstart="" oncomplete="testimonial4UploadFinished(); handleTestimonial4UploadFinished()" onerror="handleTestimonial4UploadFinished()" widgetVar="uploadtestimonial4">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.testimonial4Path,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadTestimonial4" for="uploadTestimonial4Finished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="testimonial4UploadFinished" action="#{fileUploadBean.testimonial4UploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadTestimonial4Path" rendered="#{not empty fileUploadBean.fileUpload.testimonial4Path}">
+					    <img src="../resources/book_open.png"/>&nbsp;Testimonial 4 uploaded.
+					</h:panelGroup>
+				</h:form>
+				<h:form id="testimonial5Upload" enctype="multipart/form-data"  rendered="#{not empty fileUploadBean.fileUpload.testimonial1Path}">
+					<p:commandButton id="cancelTestimonial5" value="Cancel Testimonial 5 Upload" actionListener="#{fileUploadBean.cancelTestimonial5Upload()}" onclick="cancelTestimonial5()" style="display:none"/>
+					<p:fileUpload id="fileUploadTestimonial5" label="Upload Testimonial 5 PDF" fileUploadListener="#{fileUploadBean.handleTestimonial5Upload}" allowTypes="/(\.|\/)(pdf)$/" mode="advanced" sizeLimit="8000000" fileLimit="10" auto="true" update="fileUploadCreateOrEditOutputPanel,:testimonial5Upload:fileUploadBeanFileUploadTestimonial5Path,:testimonial5Upload:msgUploadTestimonial5" dragDropSupport="false" onstart="" oncomplete="testimonial5UploadFinished(); handleTestimonial5UploadFinished()" onerror="handleTestimonial5UploadFinished()" widgetVar="uploadtestimonial5">
+						<h:outputLabel escape="true">#{forgeview:displayShort(fileUploadBean.fileUpload.testimonial5Path,40)}</h:outputLabel>
+					</p:fileUpload>
+					<p:growl id="msgUploadTestimonial5" for="uploadTestimonial5Finished" severity="info,warn" escape="false"/>
+					<p:remoteCommand name="testimonial5UploadFinished" action="#{fileUploadBean.testimonial5UploadFinished}"/>
+					<h:panelGroup id="fileUploadBeanFileUploadTestimonial5Path" rendered="#{not empty fileUploadBean.fileUpload.testimonial5Path}">
+					    <img src="../resources/book_open.png"/>&nbsp;Testimonial 5 uploaded.
+					</h:panelGroup>
+				</h:form>
+				<p:spacer></p:spacer>
+				<h:form id="create">
+					<p:messages globalOnly="true" styleClass="error"/>
+					<div class="buttons">
+						<h:link value="Step 1" outcome="/customer/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+							<f:param name="id" value="#{accountController.loggedinCustomer.id}"/>
+						</h:link>
+						<h:link value="Step 2" outcome="/additionalInfo/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+							<f:param name="customerId" value="#{accountController.loggedinCustomer.id}"/>
+						</h:link>
+						<h:commandLink value="Save Step 3" action="#{fileUploadBean.update}" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}"/>
+					</div>
+				</h:form>
+			</p:outputPanel>
+		</p:panel>
+	</ui:define>
+	<ui:define name="footer"/>
+</ui:composition>

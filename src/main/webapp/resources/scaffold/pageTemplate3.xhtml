@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<title>#{empty pageTitle ? 'Page Title' : pageTitle}</title>
+	<link rel="icon" href="#{resource['favicon.ico']}" />
+	<h:outputStylesheet name="bootstrap.css" />
+	<h:outputStylesheet name="forge-style.css" />
+</h:head>
+
+<h:body>
+	<div class="navbar navbar-fixed-top">
+		<div class="navbar-inner">
+			<div class="container">
+				<h:link id="brandLink" outcome="/index.xhtml" styleClass="brand">Job Application</h:link>
+				<div class="nav-collapse collapse">
+					<ul class="nav">
+						<li>
+							<h:link outcome="#{'/customer/create'}#{'?id='}#{accountController.loggedinCustomer.id}" value="Step 1" alt="Personal Data"/>
+						</li>
+						<li>
+							<h:link outcome="#{'/additionalInfo/create'}#{'?customerId='}#{accountController.loggedinCustomer.id}" value="Step 2" alt="Additional Info"/>
+						</li>
+						<li>
+							<h:link outcome="#{'/fileUpload/create'}#{'?customerId='}#{accountController.loggedinCustomer.id}" value="Step 3" alt="File Upload"/>
+						</li>
+						<li>
+							<h:link outcome="/contact/view?id=1" value="Contact"/>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container forgecontainer">
+		<div id="navigation">
+			<h:link id="homeLink" outcome="/index.xhtml">
+				<img src="#{resource['binaris-logo.jpg']}" alt="HR Job Application" border="0" />
+			</h:link>
+			<ul>
+				<li>
+					<h:link outcome="#{'/customer/create'}#{'?id='}#{accountController.loggedinCustomer.id}" value="Step 1" alt="Personal Data"/>
+				</li>
+				<li>
+					<h:link outcome="#{'/additionalInfo/create'}#{'?customerId='}#{accountController.loggedinCustomer.id}" value="Step 2" alt="Additional Info"/>
+				</li>
+				<li>
+					<h:link outcome="#{'/fileUpload/create'}#{'?customerId='}#{accountController.loggedinCustomer.id}" value="Step 3" alt="File Upload"/>
+				</li>
+				<li>
+					<h:link outcome="/contact/view?id=1" value="Contact"/>
+				</li>
+				<c:choose>
+		            <c:when test="#{empty accountController}">	
+				        <li>
+		                    <h:link outcome="/index.xhtml" value="Logout"/>		
+						</li>
+					</c:when>
+				    <c:otherwise>
+					    <h:form>
+						    <h:commandLink value="Logout" action="#{accountController.doLogout()}"/>
+						</h:form>
+					</c:otherwise>
+				</c:choose>			
+			</ul>
+		</div>
+		<div id="content">
+			<h1>
+				<ui:insert name="header" />
+			</h1>
+			<h2>
+				<ui:insert name="subheader" />
+			</h2>
+			<ui:insert name="main" />
+		</div>
+	</div>
+	<footer>
+		<div id="footer-wrapper">
+	    	<p>Powered on JBoss WildFly</p>
+	    </div>
+	</footer>
+
+</h:body>
+</html>
+

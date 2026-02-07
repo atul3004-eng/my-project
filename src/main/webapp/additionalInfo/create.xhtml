@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:p="http://primefaces.org/ui" 
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:forgeview="http://jboss.org/forge/view"	
+	template="/resources/scaffold/pageTemplate3.xhtml">
+
+	<f:metadata>
+		<f:viewParam name="id" value="#{additionalInfoBean.id}"/>
+		<f:viewParam id="customerId" name="customerId" valueChangeListener="#{additionalInfoBean.setCustomerValue}" value="#{additionalInfoBean.customerId}">
+		    <f:valueChangeListener type="de.binaris.jobapplication.view.AdditionalInfoBean" />
+		</f:viewParam>
+		<f:event type="preRenderView" listener="#{additionalInfoBean.retrieve}"/>
+	</f:metadata>
+
+	<ui:param name="pageTitle" value="Create Additional Info"/>
+
+	<ui:define name="header">
+		Additional Info
+	</ui:define>
+
+	<ui:define name="main">
+		<c:choose>
+			<c:when test="#{!empty additionalInfoBean.id}">
+				<c:set var="headerTxt" value="Edit Additional Info"/>
+			</c:when>
+			<c:otherwise>
+				<c:set var="headerTxt" value="Insert Additional Info"/>
+			</c:otherwise>
+		</c:choose>
+		<p:panel header="#{headerTxt}">
+			<p:outputPanel id="additionalInfoCreateOrEditOutputPanel">
+				<h:form id="create">
+					<p:messages globalOnly="true" styleClass="error"/>
+		
+					<h:panelGrid columnClasses="label,component,required" columns="3">
+						<h:outputLabel for="additionalInfoBeanAdditionalInfoDateOfEntry" value="Date Of Entry:"/>
+						<h:panelGroup>
+							<p:inputText id="additionalInfoBeanAdditionalInfoDateOfEntry" required="true" value="#{additionalInfoBean.additionalInfo.dateOfEntry}">
+								<f:convertDateTime type="date"/>
+							</p:inputText>
+							<h:message for="additionalInfoBeanAdditionalInfoDateOfEntry" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="additionalInfoBeanAdditionalInfoSalary" value="Salary:"/>
+						<h:panelGroup>
+							<p:inputText id="additionalInfoBeanAdditionalInfoSalary" maxLength="50" required="true" value="#{additionalInfoBean.additionalInfo.salary}"/>
+							<h:message for="additionalInfoBeanAdditionalInfoSalary" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="additionalInfoBeanAdditionalInfoFormerEmployer" value="Former Employer:"/>
+						<h:panelGroup>
+							<p:inputText id="additionalInfoBeanAdditionalInfoFormerEmployer" maxLength="100" required="true" value="#{additionalInfoBean.additionalInfo.formerEmployer}"/>
+							<h:message for="additionalInfoBeanAdditionalInfoFormerEmployer" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="additionalInfoBeanAdditionalInfoQuittingOptionTime" value="Quitting Option Time:"/>
+						<h:panelGroup>
+							<p:inputText id="additionalInfoBeanAdditionalInfoQuittingOptionTime" maxLength="100" required="true" value="#{additionalInfoBean.additionalInfo.quittingOptionTime}"/>
+							<h:message for="additionalInfoBeanAdditionalInfoQuittingOptionTime" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+					</h:panelGrid>
+		
+					<div class="buttons">
+						<h:link value="Step 1" outcome="/customer/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+							<f:param name="id" value="#{accountController.loggedinCustomer.id}"/>
+						</h:link>
+						<h:commandLink value="Save Step 2" action="#{additionalInfoBean.update}" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}"/>
+						<h:link value="Step 3" outcome="/fileUpload/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+							<f:param name="customerId" value="#{accountController.loggedinCustomer.id}"/>
+						</h:link>
+					</div>
+				</h:form>
+			</p:outputPanel>
+		</p:panel>
+	</ui:define>
+	<ui:define name="footer"/>
+</ui:composition>

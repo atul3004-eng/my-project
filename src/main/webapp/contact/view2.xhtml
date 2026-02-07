@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" 
+ 	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	template="/resources/scaffold/pageTemplate2.xhtml">
+
+	<f:metadata>
+		<f:viewParam name="id" value="#{contactBean.id}"/>
+		<f:viewParam name="customerId" valueChangeListener="#{contactBean.setCustomerValue}" value="#{customerBean.id}">
+		    <f:valueChangeListener type="de.binaris.jobapplication.view.ContactBean" />
+		</f:viewParam>
+		<f:event type="preRenderView" listener="#{contactBean.retrieve}"/>
+	</f:metadata>
+
+	<ui:param name="pageTitle" value="Contact Human Resources"/>
+
+	<ui:define name="header">
+		Contact
+	</ui:define>
+
+	<ui:define name="main">
+	<p:panel header="Contact Data">
+		<p:outputPanel id="contactViewExistingOutputPanel">
+		<h:form id="view">
+			<h:panelGrid columnClasses="label,component,required" columns="3">
+				<h:outputLabel for="contactBeanContactName" value="Name:"/>
+				<h:outputText id="contactBeanContactName" value="#{contactBean.contact.name}"/>
+				<h:outputText/>
+				<h:outputLabel for="contactBeanContactDepartment" value="Department:"/>
+				<h:outputText id="contactBeanContactDepartment" value="#{contactBean.contact.department}"/>
+				<h:outputText/>
+				<h:outputLabel for="contactBeanContactPhoneNumber" value="Phone Number:"/>
+				<h:outputText id="contactBeanContactPhoneNumber" value="#{contactBean.contact.phoneNumber}"/>
+				<h:outputText/>
+			</h:panelGrid>
+			<div class="buttons">
+				<h:link value="Step 1" outcome="/customer/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+					<f:param name="id" value="#{accountController.loggedinCustomer.id}"/>
+				</h:link>
+				<h:link value="Step 2" outcome="/additionalInfo/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty accountController.loggedinCustomer.id}">
+					<f:param name="customerId" value="#{accountController.loggedinCustomer.id}"/>
+				</h:link>
+			</div>
+		</h:form>
+		</p:outputPanel>
+	</p:panel>
+	</ui:define>
+	<ui:define name="footer"/>
+</ui:composition>

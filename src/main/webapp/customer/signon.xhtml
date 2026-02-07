@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" 
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:forgeview="http://jboss.org/forge/view"
+	template="/resources/scaffold/pageTemplate.xhtml">
+
+    <ui:define name="title">Sign In</ui:define>
+    <ui:define name="main">
+        <h2>Sign In</h2>
+        <h3>Are you a returning job applicant?</h3>
+        <p:panel header="Sign In">
+        <div class="row-fluid">
+            <h:form>            
+                <h:panelGrid columns="2">
+                    <f:facet name="header">
+                        <h:outputText value="Yes." styleClass="line-height-21"/>
+                    </f:facet>
+                    <h:outputLabel value="Login Name" for="login" size="12"/>
+                    <p:inputText id="login" value="#{credentials.login}" required="true" disabled="false" maxlength="30" size="12"/>
+                    <h:outputLabel value="Password" for="password" size="12"/>
+                    <p:password id="password" value="#{credentials.password}" feedback="false" required="true" maxlength="256" size="12"/>
+                    <f:facet name="footer">                    
+                    	<p:commandButton action="#{accountController.doLoginCustomer}" icon="ui-icon-pencil" value="Sign In"
+									title="Sign In" ajax="false" immediate="false" rendered="true" styleClass="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left ui-state-default btn btn-primary"/>
+                    </f:facet>
+                </h:panelGrid>
+            </h:form>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <f:facet name="header">
+                        <h:outputText value="No. I would like to sign up for an account." styleClass="line-height-21"/>
+                    </f:facet>
+                    <f:facet name="footer">
+                    	<p:commandButton action="#{accountController.doCreateNewAccount}" icon="ui-icon-pencil" value="Create new account"
+									title="Create new account" ajax="false" immediate="false" rendered="true" styleClass="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left ui-state-default btn btn-primary"/>
+                    </f:facet>
+                </h:panelGrid>
+            </h:form>
+        </div>
+        </p:panel>
+    </ui:define>
+</ui:composition>

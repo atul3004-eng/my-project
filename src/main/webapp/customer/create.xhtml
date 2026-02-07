@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" 
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:forgeview="http://jboss.org/forge/view"	
+	template="/resources/scaffold/pageTemplate2.xhtml">
+
+	<f:metadata>
+		<f:viewParam name="id" value="#{customerBean.id}"/>
+		<f:event type="preRenderView" listener="#{customerBean.retrieve}"/>
+	</f:metadata>
+
+	<ui:param name="pageTitle" value="Job Applicant Data"/>
+
+	<ui:define name="header">
+		Job Applicant
+	</ui:define>
+
+	<ui:define name="main">
+		<c:choose>
+			<c:when test="#{!empty customerBean.id}">
+				<c:set var="headerTxt" value="Edit existing Personal Data"/>
+			</c:when>
+			<c:otherwise>
+				<c:set var="headerTxt" value="Insert new Personal Data"/>
+			</c:otherwise>
+		</c:choose>
+		<p:panel header="#{headerTxt}">
+		<p:outputPanel id="customerCreateOrEditOutputPanel">
+		<h:form id="create">
+			<p:messages globalOnly="true" styleClass="error"/>
+
+			<p:panel header="         Personal Data">
+				<p:outputPanel id="customerCreateOrEditInputPersonalData">
+					<h:panelGrid columnClasses="label,component,required" columns="3">
+						<h:outputLabel for="customerBeanCustomerMrmrs" value="Choose:"/>
+						<h:panelGroup>
+							<p:selectOneMenu converter="#{mrmrsBean.converter}" id="customerBeanCustomerMrmrs" value="#{customerBean.customer.mrmrs}" rendered="true" style="width:418px;">
+								<f:selectItem  itemLabel="#{forgeview:display(customerBean.customer.mrmrs)}" itemValue="#{customerBean.customer.mrmrs}"/>
+								<f:selectItems itemLabel="#{forgeview:display(_item)}" itemValue="#{_item}" value="#{forgeview:listExcludingSelectedOne(mrmrsBean.all, customerBean.customer.mrmrs)}" var="_item"/>
+							</p:selectOneMenu>
+							<h:message for="customerBeanCustomerMrmrs" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerTitle" value="Title:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerTitle" value="#{customerBean.customer.title}"/>
+							<p:message for="customerBeanCustomerTitle" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+						<h:outputLabel for="customerBeanCustomerFirstName" value="First Name:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerFirstName" maxLength="50" required="true" value="#{customerBean.customer.firstName}"/>
+							<p:message for="customerBeanCustomerFirstName" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerFamilyName" value="Family Name:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerFamilyName" maxLength="50" required="true" value="#{customerBean.customer.familyName}"/>
+							<p:message for="customerBeanCustomerFamilyName" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerDateOfBirth" value="Date Of Birth:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerDateOfBirth" required="true" value="#{customerBean.customer.dateOfBirth}">
+								<f:convertDateTime type="date" pattern="dd.MM.yyyy"/>
+							</p:inputText>
+							<p:message for="customerBeanCustomerDateOfBirth" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerNationality" value="Nationality:"/>
+						<h:panelGroup>
+							<p:selectOneMenu converter="#{nationalityBean.converter}" id="customerBeanCustomerNationality" value="#{customerBean.customer.nationality}" rendered="true" style="width:418px;">
+								<f:selectItem  itemLabel="#{forgeview:display(customerBean.customer.nationality)}" itemValue="#{customerBean.customer.nationality}"/>
+								<f:selectItems itemLabel="#{forgeview:display(_item2)}" itemValue="#{_item2}" value="#{forgeview:listExcludingSelectedOne(nationalityBean.all, customerBean.customer.nationality)}" var="_item2"/>
+							</p:selectOneMenu>
+							<h:message for="customerBeanCustomerNationality" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+						<h:outputLabel for="customerBeanCustomerPhone" value="Phone:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerPhone" required="true" value="#{customerBean.customer.phone}"/>
+							<p:message for="customerBeanCustomerPhone" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerSecondPhone" value="Second Phone:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerSecondPhone" value="#{customerBean.customer.secondPhone}"/>
+							<p:message for="customerBeanCustomerSecondPhone" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+						<h:outputLabel for="customerBeanCustomerEmail" value="Email:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerEmail" required="true" value="#{customerBean.customer.email}"/>
+							<p:message for="customerBeanCustomerEmail" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerSource" value="Job Source:"/>
+						<h:panelGroup>
+							<p:selectOneMenu converter="#{advertisingBean.converter}" id="customerBeanCustomerSource" value="#{customerBean.customer.source}" rendered="true" style="width:418px;">
+								<f:selectItem  itemLabel="#{forgeview:display(customerBean.customer.source)}" itemValue="#{customerBean.customer.source}"/>
+								<f:selectItems itemLabel="#{forgeview:display(_item3)}" itemValue="#{_item3}" value="#{forgeview:listExcludingSelectedOne(advertisingBean.all, customerBean.customer.source)}" var="_item3"/>
+							</p:selectOneMenu>
+							<h:message for="customerBeanCustomerSource" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+						<h:outputLabel for="customerBeanCustomerLogin" value="Login:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerLogin" maxLength="30" required="true" value="#{customerBean.customer.login}"/>
+							<p:message for="customerBeanCustomerLogin" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerPassword" value="Password:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerPassword" maxLength="256" required="true" value="#{customerBean.customer.password}"/>
+							<p:message for="customerBeanCustomerPassword" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+					</h:panelGrid>
+				</p:outputPanel>
+			</p:panel>
+			<br/>
+			<p:panel header="         Address">
+				<p:outputPanel id="customerEditExistingOrCreateNewAddressInputPanel">
+					<h:panelGrid columnClasses="label,component,required" columns="3" id="customerBeanCustomerAddress">
+						<h:outputLabel for="customerBeanCustomerAddressStreet1" value="Street 1:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerAddressStreet1" maxLength="50" required="true" value="#{customerBean.customer.address.street1}"/>
+							<p:message for="customerBeanCustomerAddressStreet1" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerAddressStreet2" value="Street 2:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerAddressStreet2" value="#{customerBean.customer.address.street2}"/>
+							<p:message for="customerBeanCustomerAddressStreet2" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+						<h:outputLabel for="customerBeanCustomerAddressZipCode" value="Zip Code:"/>
+						<h:panelGroup>
+						    <p:inputText id="customerBeanCustomerAddressZipCode" maxLength="10" required="true" value="#{customerBean.customer.address.zipCode}"/>
+							<p:message for="customerBeanCustomerAddressZipCode" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerAddressCity" value="City:"/>
+						<h:panelGroup>
+							<p:inputText id="customerBeanCustomerAddressCity" maxLength="50" required="true" value="#{customerBean.customer.address.city}"/>
+							<p:message for="customerBeanCustomerAddressCity" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText value="*"/>
+						<h:outputLabel for="customerBeanCustomerAddressCountry" value="Country:"/>
+						<h:panelGroup>
+							<p:selectOneMenu converter="#{countryBean.converter}" id="customerBeanCustomerAddressCountry" value="#{customerBean.customer.address.country}" rendered="true" style="width:422px;">
+								<f:selectItem  itemLabel="#{forgeview:display(customerBean.customer.address.country)}" itemValue="#{customerBean.customer.address.country}"/>
+								<f:selectItems itemLabel="#{forgeview:display(_item)}" itemValue="#{_item}" value="#{forgeview:listExcludingSelectedOne(countryBean.all, customerBean.customer.address.country)}" var="_item"/>
+							</p:selectOneMenu>
+							<h:message for="customerBeanCustomerAddressCountry" styleClass="error"/>
+						</h:panelGroup>
+						<h:outputText/>
+					</h:panelGrid>
+				</p:outputPanel>
+			</p:panel>
+			<div class="buttons">
+				<h:commandLink value="Save Step 1" action="#{customerBean.createNew}" styleClass="ui-state-default btn btn-primary"/>
+				<h:link value="Step 2" outcome="/additionalInfo/create" ajax="false" styleClass="ui-state-default btn btn-primary" rendered="#{!empty customerBean.id}">
+					<f:param name="customerId" value="#{customerBean.id}"/>
+				</h:link>
+				<h:link value="Cancel" outcome="create1" ajax="false" styleClass="ui-state-default ui-state-default btn btn-primary" rendered="#{empty customerBean.id}"/>
+			</div>
+		</h:form>
+		</p:outputPanel>
+	</p:panel>
+	</ui:define>	
+	<ui:define name="footer"/>
+</ui:composition>

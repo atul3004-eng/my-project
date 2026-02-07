@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE facelet-taglib PUBLIC "-//Sun Microsystems, Inc.//DTD Facelet Taglib 1.0//EN" "http://java.sun.com/dtd/facelet-taglib_1_0.dtd">
+<facelet-taglib xmlns="http://java.sun.com/JSF/Facelet">
+	<namespace>http://jboss.org/forge/view</namespace>
+
+	<function>
+		<function-name>asList</function-name>
+		<function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+		<function-signature>
+			java.util.List asList(java.util.Collection)
+		</function-signature>
+	</function>
+    
+    <function>
+        <function-name>display</function-name>
+        <function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+        <function-signature>
+            java.lang.String display(java.lang.Object)
+        </function-signature>
+    </function>
+	
+    <function>
+        <function-name>displayFirst</function-name>
+        <function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+        <function-signature>
+            java.lang.String displayFirst(java.lang.Object)
+        </function-signature>
+    </function>
+	
+    <function>
+        <function-name>displayShort</function-name>
+        <function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+        <function-signature>
+            java.lang.String displayShort(java.lang.Object, int)
+        </function-signature>
+    </function>
+	
+    <function>
+        <function-name>displayRange</function-name>
+        <function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+        <function-signature>
+            java.lang.String displayRange(java.lang.Object,java.lang.Object)
+        </function-signature>
+    </function>
+	
+	<function>
+		<function-name>count</function-name>
+		<function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+		<function-signature>
+			int count(java.util.Collection)
+		</function-signature>
+	</function>
+	
+	<function>
+		<function-name>listAll</function-name>
+		<function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+		<function-signature>
+			java.util.List listAll(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)
+		</function-signature>
+	</function>  
+	
+	<function>
+		<function-name>listExcludingSelectedOne</function-name>
+		<function-class>de.binaris.jobapplication.view.ViewUtils</function-class>
+		<function-signature>
+			java.util.List listExcludingSelectedOne(java.util.Collection,java.lang.Object)
+		</function-signature>
+	</function>  
+</facelet-taglib>
